@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOREN-SCAN | Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#031120; --line:#0f5573; --cyan:#22e5f0; --cyan2:#12b8d6;
+  --text:#e8f6ff; --muted:#7fb0c6; --danger:#ff6b81; --ok:#3ef0a0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:clamp(9px, min(.86vw, 1.85vh), 26px); height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background-image:
+    radial-gradient(55vw 45vw at 28% 55%, rgba(14,110,160,.30), transparent 62%),
+    radial-gradient(40vw 40vw at 75% 40%, rgba(10,90,140,.22), transparent 62%),
+    radial-gradient(50vw 40vw at 95% 95%, rgba(10,80,130,.28), transparent 60%),
+    linear-gradient(rgba(34,229,240,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,229,240,.03) 1px, transparent 1px);
+  background-size:auto,auto,auto,3rem 3rem,3rem 3rem;
+  overflow-x:hidden; position:relative;
+}
+.fx{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+.fx *{vector-effect:non-scaling-stroke}
+.map{position:fixed; right:0; top:11vh; width:30rem; height:24rem; pointer-events:none; opacity:.4; z-index:0;
+  background:radial-gradient(circle, rgba(34,229,240,.9) 1px, transparent 1.6px) 0 0/.55rem .55rem;
+  -webkit-mask-image:radial-gradient(ellipse 30% 28% at 28% 35%,#000 60%,transparent 100%),radial-gradient(ellipse 22% 30% at 52% 62%,#000 60%,transparent 100%),radial-gradient(ellipse 34% 26% at 78% 38%,#000 60%,transparent 100%),radial-gradient(ellipse 12% 14% at 90% 78%,#000 60%,transparent 100%);
+  mask-image:radial-gradient(ellipse 30% 28% at 28% 35%,#000 60%,transparent 100%),radial-gradient(ellipse 22% 30% at 52% 62%,#000 60%,transparent 100%),radial-gradient(ellipse 34% 26% at 78% 38%,#000 60%,transparent 100%),radial-gradient(ellipse 12% 14% at 90% 78%,#000 60%,transparent 100%)}
+.tagline{position:fixed; top:1.4rem; right:2.2rem; font-size:.8rem; letter-spacing:.2em; color:var(--muted); display:flex; gap:.7rem; align-items:center; z-index:2}
+.tagline i{color:var(--cyan); font-style:italic; font-weight:700; letter-spacing:-1px}
+.bottom{position:fixed; right:2.4rem; bottom:2rem; font-size:.82rem; color:var(--muted); display:flex; gap:.9rem; z-index:2}
+.bottom i{color:var(--cyan); font-weight:700; font-style:italic}
+.stagewrap{position:relative; z-index:1; min-height:100vh; display:grid; place-items:center; padding:3rem 0 3.5rem}
+.layout{position:relative; width:106.4rem; height:44rem}
+.left{position:absolute; left:0; top:0; width:72rem; height:44rem}
+.brand{position:absolute; left:.8rem; top:0; display:flex; gap:1.3rem; align-items:center}
+.logo{width:6.4rem; height:6.8rem; flex:none; overflow:visible; filter:drop-shadow(0 0 .9rem rgba(34,229,240,.55))}
+h1{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:4.4rem; line-height:1; margin:0; letter-spacing:.02em}
+h1 span, h2 span{color:var(--cyan)}
+.sub{margin:.45rem 0 0; font-size:1.3rem; color:#d6eefa}
+.steps{position:absolute; left:.7rem; top:7.6rem; margin:0; font-size:.82rem; letter-spacing:.26em; color:#8fc3d8; font-weight:500}
+.features{position:absolute; left:0; top:11.7rem; list-style:none; margin:0; padding:0; display:grid; gap:.75rem}
+.features li{display:flex; gap:.95rem; align-items:center; height:3.05rem}
+.features .ic{width:3.05rem; height:3.05rem; border-radius:50%; border:1px solid var(--line); background:rgba(34,229,240,.08); display:grid; place-items:center; flex:none; box-shadow:0 0 .8rem rgba(34,229,240,.12)}
+.features svg{width:1.4rem; height:1.4rem; stroke:var(--cyan); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.features b{display:block; font-size:1.12rem; font-weight:500; line-height:1.2}
+.features small{white-space:nowrap; display:block; font-size:.86rem; color:#4fc4de; margin-top:.1rem}
+.scanner{position:absolute; left:18.4rem; top:4.7rem; width:51rem; height:39rem}
+.conn{position:absolute; left:0; top:0; width:51rem; height:39rem; overflow:visible; pointer-events:none}
+.conn path{fill:none; stroke:var(--cyan2); stroke-width:1; opacity:.8}
+.conn circle{fill:var(--cyan); filter:drop-shadow(0 0 3px var(--cyan))}
+.conn circle.h{fill:var(--bg); stroke:var(--cyan2); stroke-width:1}
+.hashbox{position:absolute; left:7.3rem; top:4.6rem; width:25rem; border:1px solid var(--line); background:linear-gradient(160deg, rgba(8,34,56,.9), rgba(3,16,30,.9)); border-radius:.7rem; padding:.85rem 1.05rem; font:.86rem/1.75 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; color:var(--cyan); z-index:2; overflow:hidden; box-shadow:0 0 1.6rem rgba(18,184,214,.15)}
+.hashbox div{display:flex; gap:.9rem; white-space:nowrap}
+.hashbox em{font-style:normal; color:#9cc5d6; min-width:3.9rem}
+.hashbox span{overflow:hidden; text-overflow:ellipsis; color:var(--ok)}
+.frame{position:absolute; left:10.1rem; top:11.7rem; width:19.4rem; height:25.4rem; pointer-events:none;
+  --c:var(--cyan); --t:2px; --l:1.5rem;
+  background:
+   linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t),
+   linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l),
+   linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t),
+   linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l),
+   linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t),
+   linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l),
+   linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t),
+   linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l);
+  background-repeat:no-repeat}
+.fp{position:absolute; left:11.3rem; top:12.4rem; width:17rem; aspect-ratio:3/4}
+.fp svg{width:100%; height:100%; filter:drop-shadow(0 0 1.1rem rgba(34,229,240,.55))}
+.scanline{position:absolute; left:6%; right:6%; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); box-shadow:0 0 1rem var(--cyan); top:0; animation:scan 3.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:4%}to{top:96%}}
+.pad{position:absolute; left:8.6rem; top:35.5rem; width:22.4rem; height:2.9rem; border-radius:50%; border:2px solid rgba(34,229,240,.7); background:radial-gradient(ellipse at center, rgba(34,229,240,.3), transparent 70%); box-shadow:0 0 2rem rgba(34,229,240,.5)}
+.chips{position:absolute; left:.4rem; top:19.2rem; width:7.2rem; display:grid; gap:.55rem}
+.chip{border:1px solid var(--line); background:linear-gradient(160deg, rgba(8,34,56,.85), rgba(3,16,30,.85)); border-radius:.55rem; height:3.5rem; padding:.45rem .5rem; text-align:center}
+.chip small{display:block; font-size:.66rem; letter-spacing:.16em; color:#9cc5d6; text-transform:uppercase}
+.chip b{display:block; font:700 1rem ui-monospace,Menlo,Consolas,monospace; color:var(--cyan); margin-top:.1rem}
+.chip b.ok{color:#3ef0d0}
+.icons{position:absolute; left:32.45rem; top:16.8rem; display:grid; gap:.8rem}
+.ficon{width:2.9rem; height:2.9rem; border-radius:.6rem; border:1px solid var(--line); background:rgba(34,229,240,.08); display:grid; place-items:center}
+.ficon svg{width:1.5rem; height:1.5rem; stroke:var(--cyan); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.pnl{position:absolute; left:40rem; width:11rem; height:6.4rem; border:1px solid var(--cyan2); border-radius:.9rem; background:linear-gradient(160deg, rgba(10,52,80,.6), rgba(4,20,36,.75)); box-shadow:inset 0 0 1.4rem rgba(18,184,214,.12), 0 0 1rem rgba(18,184,214,.12); padding:.55rem .7rem}
+.pnl svg{width:100%; height:100%; display:block}
+.p1{top:11.7rem} .p2{top:19.4rem} .p3{top:27.3rem}
+.lock{position:absolute; left:39.3rem; top:.3rem; width:9.6rem; height:9.6rem; filter:drop-shadow(0 0 .8rem rgba(34,229,240,.45))}
+.lock svg{width:100%; height:100%; overflow:visible}
+.lock .r1{transform-origin:70px 70px; animation:spin 24s linear infinite}
+.lock .r2{transform-origin:70px 70px; animation:spin 16s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{position:absolute; left:74.7rem; top:4.2rem; width:31.7rem; border:1px solid var(--cyan2); border-radius:1rem; padding:2.7rem 2.15rem 1.7rem; background:linear-gradient(160deg, rgba(8,32,54,.9), rgba(3,15,28,.94)); box-shadow:0 0 0 1px rgba(34,229,240,.08), 0 0 3rem rgba(18,184,214,.2), inset 0 0 3rem rgba(18,184,214,.06)}
+.card::before{content:""; position:absolute; top:-1px; left:14%; width:22%; height:3px; background:var(--cyan); box-shadow:0 0 .9rem var(--cyan); border-radius:2px}
+.eyebrow{font-size:.84rem; letter-spacing:.28em; color:var(--cyan); font-weight:600; margin:0 0 .45rem}
+h2{font-family:'Rajdhani',sans-serif; font-weight:700; font-size:2.8rem; line-height:1.02; margin:0 0 .7rem}
+.lead{margin:0 0 1.5rem; color:#cfe6f2; font-size:.95rem; line-height:1.45; white-space:nowrap}
+.field{position:relative; margin-bottom:1.05rem}
+.field svg.l{position:absolute; left:1rem; top:50%; transform:translateY(-50%); width:1.3rem; height:1.3rem; stroke:var(--muted); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
+.field input{width:100%; height:3.4rem; padding:0 3.2rem; border-radius:.55rem; border:1px solid var(--line); background:rgba(3,14,26,.85); color:var(--text); font:inherit; font-size:1.1rem; outline:none; transition:border-color .2s, box-shadow .2s}
+.field input::placeholder{color:#8db3c6}
+.field input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,229,240,.18)}
+.field.bad input{border-color:var(--danger)}
+.eye{position:absolute; right:.4rem; top:50%; transform:translateY(-50%); width:2.7rem; height:2.7rem; display:grid; place-items:center; background:none; border:0; color:var(--text); cursor:pointer; border-radius:.5rem}
+.eye:hover{color:var(--cyan)}
+.eye svg{width:1.35rem; height:1.35rem; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.row{display:flex; justify-content:space-between; align-items:center; margin:.2rem 0 1.15rem; font-size:.95rem}
+.chk{display:flex; align-items:center; gap:.65rem; cursor:pointer; color:#e3f2fa}
+.chk input{position:absolute; opacity:0}
+.chk .box{width:1.35rem; height:1.35rem; border-radius:.3rem; border:1px solid var(--cyan2); display:grid; place-items:center; background:rgba(3,12,24,.8)}
+.chk .box svg{width:.9rem; height:.9rem; stroke:#03202b; stroke-width:3; fill:none; opacity:0}
+.chk input:checked + .box{background:var(--cyan)}
+.chk input:checked + .box svg{opacity:1}
+.chk input:focus-visible + .box{box-shadow:0 0 0 3px rgba(34,229,240,.3)}
+a{color:var(--cyan); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+.btn{width:100%; height:3.6rem; border:0; border-radius:.55rem; background:linear-gradient(180deg,#27ecf5,#10bfd8); color:#03202b; font:700 1.2rem 'Rajdhani',sans-serif; letter-spacing:.06em; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.7rem; box-shadow:0 0 1.6rem rgba(34,229,240,.4); transition:transform .15s, box-shadow .2s}
+.btn:hover{box-shadow:0 0 2.3rem rgba(34,229,240,.65)}
+.btn:active{transform:scale(.99)}
+.btn[disabled]{opacity:.75; cursor:progress}
+.btn svg{width:1.3rem; height:1.3rem; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.cap{display:none; margin-bottom:1.05rem}
+.cap.show{display:block}
+.cap .capimg{display:flex; align-items:center; gap:.6rem; margin-bottom:.55rem}
+.cap img{height:54px; border-radius:8px; border:1px solid rgba(120,140,180,.35); background:#f4f7fc}
+.cap .rf{border:0; background:transparent; color:inherit; cursor:pointer; font-size:1.2rem; opacity:.8}
+.cap .rf:hover{opacity:1}
+.msg{min-height:1.2rem; margin:.6rem 0 0; font-size:.9rem; text-align:center}
+.msg.err{color:var(--danger)} .msg.ok{color:var(--ok)}
+.foot{display:flex; align-items:center; gap:.9rem; margin-top:.9rem; font-size:.8rem; color:#a6c8d8}
+.foot::before,.foot::after{content:""; flex:1; height:1px; background:var(--line)}
+.card.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-.7rem)}40%{transform:translateX(.6rem)}60%{transform:translateX(-.4rem)}80%{transform:translateX(.3rem)}}
+.card[hidden],[hidden]{display:none!important}
+#hackView{position:relative; height:100%; display:flex; flex-direction:column}
+#hackView .eyebrow{display:flex; justify-content:space-between; align-items:center}
+#hackView .eyebrow i{font-style:normal; color:var(--muted); letter-spacing:.12em; font-size:.7rem}
+.term{flex:1; min-height:0; margin-top:.9rem; padding:.9rem 1rem; border:1px solid var(--line); border-radius:.65rem; background:rgba(2,10,20,.85); font:.84rem/1.7 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; color:#7fe9f2; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; transition:opacity .6s, filter .6s; position:relative}
+.term div{white-space:nowrap; overflow:hidden; text-overflow:clip}
+.term .dim{color:#2f7f95}
+.term .ok{color:var(--ok)}
+.term .warn{color:#ffd166}
+.term .cur::after{content:"\2588"; margin-left:2px; animation:blink .7s steps(1) infinite; color:var(--cyan)}
+@keyframes blink{50%{opacity:0}}
+.term::after{content:""; position:absolute; left:0; right:0; top:0; height:30%; background:linear-gradient(rgba(2,10,20,.95),transparent); pointer-events:none}
+.prog{height:.5rem; margin-top:1rem; border:1px solid var(--line); border-radius:1rem; overflow:hidden; background:rgba(3,14,26,.9)}
+.prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--cyan2),var(--cyan)); box-shadow:0 0 .8rem var(--cyan); transition:width .25s}
+.pinfo{display:flex; justify-content:space-between; margin-top:.5rem; font:.74rem ui-monospace,Menlo,Consolas,monospace; color:var(--muted)}
+.granted{position:absolute; inset:2.4rem 0 2.6rem; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:0; pointer-events:none; transition:opacity .5s}
+.granted.show{opacity:1; pointer-events:auto}
+.granted svg{width:5.2rem; height:5.2rem; stroke:var(--ok); fill:rgba(62,240,160,.08); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 1rem rgba(62,240,160,.7)); transform:scale(.6); transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.granted.show svg{transform:scale(1)}
+.granted h3{white-space:nowrap; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:2.6rem; letter-spacing:.08em; line-height:1; margin:1rem 0 .4rem; color:var(--ok); text-shadow:0 0 1.2rem rgba(62,240,160,.7)}
+.granted.show h3{animation:glitch .5s 1}
+@keyframes glitch{0%{transform:translateX(0);opacity:.2}20%{transform:translateX(-.4rem);text-shadow:.3rem 0 var(--cyan),-.3rem 0 #ff4d6d}40%{transform:translateX(.4rem);opacity:1}60%{transform:translateX(-.2rem)}100%{transform:none}}
+.granted p{margin:0; color:#cfe6f2; font-size:.95rem}
+.granted a{display:inline-block; margin-top:1rem; font-size:.85rem; cursor:pointer}
+.flash{position:absolute; inset:0; border-radius:inherit; background:rgba(62,240,160,.16); opacity:0; pointer-events:none}
+.flash.go{animation:fl .7s}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+@media (max-width:1000px){
+  html{font-size:16px}
+  .fx,.map,.conn,.chips,.icons,.pnl,.lock,.frame{display:none}
+  .stagewrap{padding:4rem 1.2rem 5rem; place-items:start center}
+  .layout{width:100%; max-width:34rem; height:auto; display:flex; flex-direction:column; gap:2rem}
+  .left{position:static; width:auto; height:auto; display:flex; flex-direction:column; gap:1.4rem}
+  .brand,.steps,.features,.scanner,.hashbox,.fp,.pad,.card{position:static}
+  .layout,.left{min-width:0}
+  .steps{font-size:.66rem; letter-spacing:.12em}
+  .brand{gap:1rem} .logo{width:4.6rem; height:4.9rem} h1{font-size:2.3rem; white-space:nowrap} .sub{font-size:1rem}
+  .features{display:grid; grid-template-columns:1fr 1fr; gap:.8rem}
+  .features small{white-space:normal}
+  .scanner{width:100%; height:auto; display:flex; flex-direction:column; align-items:center; gap:1rem}
+  .hashbox{width:100%; font-size:.7rem}
+  .fp{width:13rem; position:relative; left:auto; top:auto}
+  .pad{width:16rem; height:2.2rem}
+  .card{width:100%; padding:2rem 1.4rem 1.5rem}
+  .lead{white-space:normal}
+  .tagline{position:absolute; right:1rem; top:1rem}
+  .bottom{position:static; justify-content:center; padding:0 0 1.5rem}
+}
+@media (max-width:560px){ .features{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){.scanline,.lock .r1,.lock .r2{animation:none}}
+
+.homelink{position:fixed;top:1.2rem;left:1.8rem;z-index:5;color:var(--muted);font-size:.9rem;text-decoration:none;border:1px solid var(--line);padding:.4rem .9rem;border-radius:2rem;background:rgba(3,14,26,.6)}.homelink:hover{color:var(--cyan);border-color:var(--cyan);text-decoration:none}
+</style>
+</head>
+<body>
+<a class="homelink" href="{{ url_for('main.dashboard') }}">← Dashboard</a>
+
+<svg class="fx" id="fx" viewBox="0 0 1672 785" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g stroke="#12b8d6" stroke-width="1" fill="none" opacity=".75">
+    <path d="M1143 56 H1182 L1215 38 H1390 L1418 20 H1472"/>
+    <path d="M792 147 L850 134 L950 102 L1018 119 L1070 152"/>
+    <path d="M0 105 L40 58 H62"/><path d="M120 24 H238"/><path d="M22 125 V160"/><path d="M0 255 L26 232"/>
+    <path d="M30 707 L80 752 H150"/><path d="M130 747 H282 L302 767 H372"/><path d="M0 655 L26 680 V705"/>
+    <path d="M958 731 H1072 L1092 711"/><path d="M958 731 L938 751 H900"/><path d="M1130 770 H1260"/>
+    <path d="M1672 495 L1648 518 V570"/><path d="M1672 120 L1630 160 H1560"/>
+  </g>
+  <g fill="#22e5f0">
+    <circle cx="1143" cy="56" r="3"/><circle cx="956" cy="101" r="3.2"/><circle cx="1018" cy="119" r="3"/><circle cx="240" cy="24" r="2.5"/>
+    <circle cx="335" cy="767" r="2"/><circle cx="350" cy="767" r="2"/><circle cx="365" cy="767" r="2"/><circle cx="958" cy="731" r="3"/><circle cx="900" cy="751" r="2.5"/>
+    <circle cx="1052" cy="119" r="1.6"/><circle cx="1060" cy="119" r="1.6"/><circle cx="1068" cy="119" r="1.6"/>
+  </g>
+  <circle cx="792" cy="147" r="3.5" fill="none" stroke="#22e5f0"/>
+  <g id="stripes" fill="#22e5f0"></g>
+  <g id="dots" fill="#22e5f0" opacity=".55"></g>
+  <g transform="translate(1313 697)" stroke="#22e5f0" fill="rgba(34,229,240,.08)" stroke-width="1.5">
+    <path d="M0-20 17-10v20L0 20-17 10v-20Z"/><path d="M-7 3 0-4l7 7v6h-14z" fill="none"/>
+  </g>
+</svg>
+<div class="map" aria-hidden="true"></div>
+<div class="tagline">TRUTH LIES IN DATA <i>///</i></div>
+
+<div class="stagewrap">
+<main class="layout">
+  <section class="left">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 96 102" fill="none" aria-label="FOREN-SCAN logo" role="img">
+        <defs>
+          <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3df3ff"/><stop offset="1" stop-color="#1a7fe0"/></linearGradient>
+          <linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a5c" stop-opacity=".75"/><stop offset="1" stop-color="#05172b" stop-opacity=".9"/></linearGradient>
+        </defs>
+        <path d="M48 4 10 18v28c0 23 15 38 38 48 23-10 38-25 38-48V18L48 4Z" fill="url(#sf)" stroke="url(#sg)" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M48 11 17 23v23c0 19 12 32 31 41 19-9 31-22 31-41V23L48 11Z" stroke="#22e5f0" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round"/>
+        <g stroke="#22e5f0" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M26 46a22 22 0 0 1 44 0"/><path d="M31 62V47a17 17 0 0 1 34 0v6"/><path d="M37 68V47a11 11 0 0 1 22 0v14"/><path d="M43 72V47a5 5 0 0 1 10 0v20"/><path d="M48 52v10"/><path d="M26 50v8M70 52v4" stroke-opacity=".6"/>
+        </g>
+        <circle cx="64" cy="64" r="14" fill="#04152a" fill-opacity=".72" stroke="#ffffff" stroke-width="3.6"/>
+        <g stroke="#22e5f0" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M56 68v-3a8 8 0 0 1 16 0v3"/><path d="M60 70v-5a4 4 0 0 1 8 0v5"/><path d="M64 63v8"/></g>
+        <path d="m74.5 74.5 11 11" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>FOREN<span>-SCAN</span></h1>
+        <p class="sub">Open Source Intelligence Platform</p>
+      </div>
+    </div>
+    <p class="steps">ANALYZE &nbsp;/&nbsp; INVESTIGATE &nbsp;/&nbsp; REVEAL</p>
+    <ul class="features" id="features"></ul>
+    <div class="scanner" aria-hidden="true">
+      <svg class="conn" viewBox="0 0 510 390">
+        <path d="M76 210H86M76 250H86M76 291H86M86 210V291M86 250H104"/>
+        <path d="M295 235H310M310 182V331M310 182H324M310 219H324M310 256H324M310 293H324M310 330H324"/>
+        <path d="M353 182H366L377 149H398"/><path d="M353 219H368L376 226H398"/><path d="M353 256H366L376 232H398"/><path d="M353 293H366L377 305H398"/><path d="M353 330H366L377 311H398"/>
+        <path d="M395 66 L366 100 H323"/><path d="M409 10 L372 -20 H318"/>
+        <circle cx="104" cy="250" r="2.4"/><circle cx="86" cy="250" r="2.4"/>
+        <circle cx="310" cy="235" r="2.4"/><circle cx="310" cy="182" r="2.2"/><circle cx="310" cy="330" r="2.2"/>
+        <circle cx="398" cy="149" r="2.4"/><circle cx="398" cy="226" r="2.4"/><circle cx="398" cy="232" r="2.4"/><circle cx="398" cy="305" r="2.4"/><circle cx="398" cy="311" r="2.4"/>
+        <circle class="h" cx="323" cy="100" r="3"/><circle cx="318" cy="-20" r="2.4"/>
+      </svg>
+      <div class="hashbox">
+        <div><em>MD5</em><span id="h1"></span></div>
+        <div><em>SHA-1</em><span id="h2"></span></div>
+        <div><em>SHA-256</em><span id="h3"></span></div>
+      </div>
+      <div class="chips">
+        <div class="chip"><small>Status</small><b class="ok">Online</b></div>
+        <div class="chip"><small>Confidence</small><b id="ent">96.5%</b></div>
+        <div class="chip"><small>Services</small><b>5</b></div>
+      </div>
+      <div class="frame"></div>
+      <div class="fp"><svg id="fpsvg" viewBox="0 0 120 160" fill="none" stroke="#22e5f0" stroke-linecap="round"></svg><div class="scanline"></div></div>
+      <div class="pad"></div>
+      <div class="icons">
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/></svg></div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+        <div class="ficon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v4m0 2v2m0 2v2M10 7h2m0 2h2m-2 2h2"/><rect x="9.5" y="14" width="5" height="4" rx="1"/></svg></div>
+      </div>
+      <div class="pnl p1"><svg viewBox="0 0 110 64" id="bars" fill="#22e5f0"></svg></div>
+      <div class="pnl p2"><svg viewBox="0 0 110 64" stroke="#22e5f0" stroke-width="1" fill="#22e5f0">
+        <path fill="none" d="M10 46 28 22 46 40 62 14 80 30 98 18M46 40 70 54 92 50 80 30M10 46 46 40M28 22 62 14"/>
+        <circle cx="10" cy="46" r="2.8"/><circle cx="28" cy="22" r="2.8"/><circle cx="46" cy="40" r="2.8"/><circle cx="62" cy="14" r="2.8"/><circle cx="80" cy="30" r="2.8"/><circle cx="98" cy="18" r="2.8"/><circle cx="70" cy="54" r="2.8"/><circle cx="92" cy="50" r="2.8"/></svg></div>
+      <div class="pnl p3"><svg viewBox="0 0 110 64" id="list" stroke="#22e5f0" fill="none" stroke-linecap="round"></svg></div>
+      <div class="lock">
+        <svg viewBox="0 0 140 140" fill="none" stroke="#22e5f0">
+          <circle class="r1" cx="70" cy="70" r="67" stroke-width="1.5" stroke-dasharray="3 7" opacity=".6"/>
+          <circle class="r2" cx="70" cy="70" r="58" stroke-width="2.4" stroke-dasharray="150 28 70 40 50 26"/>
+          <circle cx="70" cy="70" r="46" stroke-width="1.6" opacity=".85"/>
+          <circle cx="70" cy="70" r="36" stroke-width="3.2" fill="rgba(34,229,240,.12)"/>
+          <path d="M62 66v-7a8 8 0 0 1 16 0v7" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="57" y="65" width="26" height="20" rx="3.5" fill="#22e5f0" stroke="none"/>
+          <circle cx="70" cy="73.500" r="2.800" fill="#04152a" stroke="none"/><path d="M70 74v6" stroke="#04152a" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="133" cy="42" r="3" fill="#22e5f0" stroke="none"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="card" aria-labelledby="t">
+    <div id="formView">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h2 id="t">Sign in to<br>FOREN<span>-SCAN</span></h2>
+    <p class="lead">Continue your OSINT investigation and uncover the truth.</p>
+
+    <div id="login" role="group">
+      <div class="field" id="fu">
+        <svg class="l" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <input id="user" type="text" placeholder="Username" autocomplete="username" aria-label="Username">
+      </div>
+      <div class="field" id="fp2">
+        <svg class="l" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="pass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+        <button class="eye" id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <div class="cap" id="cap">
+        <div class="capimg"><img id="capimg" alt="Captcha code" width="170" height="54"><button class="rf" id="caprf" type="button" aria-label="New captcha" title="New captcha">&#x21bb;</button></div>
+        <div class="field" id="fcap" style="margin-bottom:0">
+          <svg class="l" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <input id="captcha" type="text" placeholder="Type the code shown above" autocomplete="off" maxlength="5" aria-label="Captcha">
+        </div>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="rem" checked><span class="box"><svg viewBox="0 0 12 12"><path d="m2 6 3 3 5-6"/></svg></span>Remember me</label>
+        <a href="{{ url_for('auth.forgot') }}" id="forgot">Forgot password?</a>
+      </div>
+      <button class="btn" id="go" type="button">Login <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div style="text-align: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(34,229,240,0.15); font-size: .9rem; color: #a6c8d8;">
+        Don't have an account?
+        <a href="{{ url_for('auth.register') }}" style="color: var(--cyan); font-weight: 600; margin-left: 6px;">
+            Sign Up
+        </a>
+    </div>
+
+    <div class="foot">Open Source Intelligence Platform</div>
+    </div>
+
+    <div id="hackView" hidden aria-live="polite">
+      <p class="eyebrow"><span id="hkTitle">AUTHENTICATING</span><i id="hkId">SESSION #0000</i></p>
+      <div class="term" id="term"></div>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="pinfo"><span id="pLabel">Initializing...</span><span id="pPct">0%</span></div>
+      <div class="granted" id="granted">
+        <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <h3>ACCESS GRANTED</h3>
+        <p id="gMsg">Welcome back.</p>
+        <a id="again" hidden>&#8634; Sign in again</a>
+      </div>
+      <div class="flash" id="flash"></div>
+    </div>
+  </section>
+</main>
+</div>
+<div class="bottom"><span><i>///</i> FOREN-SCAN</span></div>
+
+<script>
+var F=[
+ ["Moderation","Nudity | Violence | Weapons | Hate",'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'],
+ ["AI Content Detection","AI-generated | Deepfakes",'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/>'],
+ ["People & Identity","Faces | Age | Liveness",'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 3h4"/>'],
+ ["Visual Search","Near-duplicates | Disallow lists",'<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3 3m7-3-3 3m-7 7 3-3m7 3-3-3"/>'],
+ ["Image Analysis & OCR","Text | Quality | Colors",'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>'],
+ ["QR & Link Moderation","QR codes | URLs | Embedded text",'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/>'],
+ ["Face Analysis","Quality | Angle | Obstruction",'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+ ["Spam Prevention","Reused | Stolen images",'<path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/>']
+];
+document.getElementById('features').innerHTML=F.map(function(f){
+ return '<li><span class="ic"><svg viewBox="0 0 24 24">'+f[2]+'</svg></span><span><b>'+f[0]+'</b><small>'+f[1]+'</small></span></li>';
+}).join('');
+
+(function(){
+  var s='',cx=60,cy=84;
+  for(var i=0;i<15;i++){
+    var rx=5+i*3.7, ry=7+i*4.9, w=(i%3==0)?1.8:1.3;
+    var dash=(i%2)?'':' stroke-dasharray="'+(40-i)+' 5 '+(14+i)+' 7"';
+    s+='<ellipse cx="'+cx+'" cy="'+(cy-i*0.6)+'" rx="'+rx+'" ry="'+ry+'" stroke-width="'+w+'" opacity="'+(0.95-i*0.03).toFixed(2)+'"'+dash+'/>';
+  }
+  s+='<path d="M60 140v-26M52 138c-1-12 0-24 4-34M68 138c1-12 0-24-4-34" stroke-width="1.4"/>';
+  document.getElementById('fpsvg').innerHTML=s;
+})();
+
+(function(){
+  var h=[18,30,22,38,28,44,34,50,26,46,40,54],b='';
+  h.forEach(function(v,i){b+='<rect x="'+(6+i*8.5)+'" y="'+(60-v)+'" width="5" height="'+v+'" rx="1"/>'});
+  document.getElementById('bars').innerHTML=b;
+  var L=[62,72,46,66],l='';
+  for(var i=0;i<4;i++){var y=11+i*14;
+    l+='<circle cx="12" cy="'+y+'" r="3" stroke-width="1.3"/><path d="M24 '+(y-2)+'H'+(24+L[i])+'" stroke-width="1.6"/><path d="M24 '+(y+3)+'H'+(24+L[i]*0.6)+'" stroke-width="1.2" opacity=".55"/>';}
+  document.getElementById('list').innerHTML=l;
+})();
+
+(function(){
+  function stripes(x,y,n,w,h,g){var s='';for(var i=0;i<n;i++){var px=x+i*(w+g);s+='<path d="M'+px+' '+(y+h)+' L'+(px+h*0.55)+' '+y+' H'+(px+h*0.55+w)+' L'+(px+w)+' '+(y+h)+'Z"/>'}return s}
+  document.getElementById('stripes').innerHTML=stripes(1218,48,9,6,12,4)+stripes(865,91,7,6,10,4)+stripes(975,651,6,6,10,4);
+  var d='';for(var r=0;r<4;r++)for(var c=0;c<14;c++)d+='<circle cx="'+(1190+c*8)+'" cy="'+(738+r*7)+'" r="1.3"/>';
+  document.getElementById('dots').innerHTML=d;
+})();
+
+function hex(n){var c='0123456789abcdef',r='';for(var i=0;i<n;i++)r+=c[Math.floor(Math.random()*16)];return r}
+function tick(){h1.textContent=hex(32);h2.textContent=hex(40);h3.textContent=hex(64);document.getElementById('ent').textContent=(92+Math.random()*7).toFixed(1)+'%'}
+tick(); setInterval(tick,2600);
+
+var user=document.getElementById('user'),pass=document.getElementById('pass'),msg=document.getElementById('msg'),go=document.getElementById('go');
+document.getElementById('eye').onclick=function(){
+  var show=pass.type==='password'; pass.type=show?'text':'password';
+  this.setAttribute('aria-label',show?'Hide password':'Show password');
+};
+
+var CONFIG={
+  USE_SERVER:true,
+  SERVER_URL:'/login',
+  FIELD_USER:'username',
+  FIELD_PASS:'password',
+  REDIRECT_URL:'/dashboard'
+};
+var nextUrl=CONFIG.REDIRECT_URL;
+
+var capBox=document.getElementById('cap'),capImg=document.getElementById('capimg'),capInp=document.getElementById('captcha');
+function loadCaptcha(){capImg.src='/captcha.png?'+Date.now();capInp.value=''}
+function showCaptcha(){var was=capBox.classList.contains('show');capBox.classList.add('show');loadCaptcha();if(!was)card.style.height=''}
+document.getElementById('caprf').onclick=loadCaptcha;
+function checkLogin(u,p){
+  var body=new URLSearchParams();
+  body.set(CONFIG.FIELD_USER,u); body.set(CONFIG.FIELD_PASS,p);
+  if(capBox.classList.contains('show')) body.set('captcha',capInp.value.trim());
+  return fetch(CONFIG.SERVER_URL,{
+    method:'POST', credentials:'same-origin', redirect:'follow',
+    headers:{'Accept':'application/json, text/html','X-Requested-With':'XMLHttpRequest'},
+    body:body
+  }).then(function(r){
+    if(r.status===429) return {ok:false,error:'Too many attempts. Please wait and try again.'};
+    var ct=r.headers.get('content-type')||'';
+    if(ct.indexOf('application/json')>-1){
+      return r.json().then(function(d){
+        var ok=(d.ok!==undefined)?d.ok:((d.success!==undefined)?d.success:(d.status==='success'));
+        if(ok && (d.redirect||d.next)) nextUrl=d.redirect||d.next;
+        return {ok:!!ok,error:d.error||d.message,captcha:!!d.captcha};
+      });
+    }
+    if(r.redirected){
+      var to=new URL(r.url), from=new URL(CONFIG.SERVER_URL,location.href);
+      if(to.pathname!==from.pathname){ nextUrl=to.pathname+to.search; return {ok:true}; }
+    }
+    return {ok:false};
+  }).catch(function(){return {ok:false,error:'Cannot reach the server. Is Flask running?'}});
+}
+
+var card=document.getElementById('card'),formView=document.getElementById('formView'),hackView=document.getElementById('hackView'),
+    term=document.getElementById('term'),bar=document.getElementById('bar'),pPct=document.getElementById('pPct'),pLabel=document.getElementById('pLabel'),
+    granted=document.getElementById('granted'),again=document.getElementById('again');
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function setProg(v,l){bar.style.width=v+'%';pPct.textContent=Math.round(v)+'%';if(l)pLabel.textContent=l}
+function addLine(cls){var d=document.createElement('div');if(cls)d.className=cls;term.appendChild(d);while(term.children.length>11)term.removeChild(term.firstChild);return d}
+async function typeLine(text,cls,speed){
+  var d=addLine(cls);d.classList.add('cur');
+  for(var i=0;i<text.length;i++){d.textContent+=text[i];await sleep(speed||14)}
+  d.classList.remove('cur');return d;
+}
+async function hexBurst(n){
+  for(var i=0;i<n;i++){var d=addLine('dim');d.textContent='0x'+hex(4).toUpperCase()+'  '+hex(8)+' '+hex(8)+' '+hex(8)+' '+hex(8)+'  '+hex(6);await sleep(40)}
+}
+async function runHack(username){
+  card.style.height=card.offsetHeight+'px';
+  var warm=nextUrl?fetch(nextUrl,{credentials:'same-origin'}).catch(function(){}):Promise.resolve();
+  formView.hidden=true;hackView.hidden=false;
+  document.getElementById('hkId').textContent='SESSION #'+hex(4).toUpperCase();
+  term.innerHTML='';granted.classList.remove('show');term.style.opacity=1;term.style.filter='none';again.hidden=true;
+  setProg(0,'Initializing...');
+  var steps=[
+    ['> Initializing secure channel ...',' OK','Handshake'],
+    ['> Establishing encrypted tunnel (AES-256) ...',' OK','Encrypting'],
+    ['> Verifying credentials for "'+username+'" ...',' VERIFIED','Verifying'],
+    ['> Checking access permissions ...',' DONE','Permissions'],
+    ['> Connecting to data sources ...',' DONE','Connecting'],
+    ['> Loading: MODERATION | AI | PEOPLE | OCR ...',' LOADED','Loading services'],
+    ['> Generating session token ...',' OK','Finalizing']
+  ];
+  for(var i=0;i<steps.length;i++){
+    setProg(i/steps.length*100,steps[i][2]+'...');
+    var d=await typeLine(steps[i][0],'',5);
+    var o=document.createElement('span');o.className='ok';o.textContent=steps[i][1];d.appendChild(o);
+    await hexBurst(1);
+    await sleep(50);
+  }
+  setProg(100,'Complete');
+  await sleep(200);
+  term.style.opacity=.12;term.style.filter='blur(2px)';
+  document.getElementById('hkTitle').textContent='AUTHENTICATED';
+  document.getElementById('gMsg').textContent='Welcome back, '+username+'. Opening OSINT dashboard...';
+  granted.classList.add('show');
+  var fl=document.getElementById('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+  await sleep(1000);
+  if(nextUrl){
+    await Promise.race([warm,sleep(3000)]);
+    document.body.style.transition='opacity .35s';document.body.style.opacity=0;
+    await sleep(350);
+    window.location.href=nextUrl;
+  }else{again.hidden=false}
+}
+again.onclick=function(){
+  hackView.hidden=true;formView.hidden=false;card.style.height='';
+  pass.value='';msg.textContent='';go.disabled=false;
+};
+function submit(){
+  document.getElementById('fu').classList.toggle('bad',!user.value.trim());
+  document.getElementById('fp2').classList.toggle('bad',!pass.value);
+  if(!user.value.trim()||!pass.value){msg.className='msg err';msg.textContent='Enter your username and password to continue.';return}
+  if(capBox.classList.contains('show')&&!capInp.value.trim()){msg.className='msg err';msg.textContent='Enter the captcha code to continue.';return}
+  go.disabled=true; msg.className='msg ok'; msg.textContent='Verifying credentials\u2026';
+  var u=user.value.trim();
+  Promise.all([checkLogin(u,pass.value),sleep(400)]).then(function(r){
+    if(r[0].ok){msg.textContent='';runHack(u)}
+    else{
+      if(r[0].captcha)showCaptcha();
+      go.disabled=false;msg.className='msg err';msg.textContent='ACCESS DENIED \u2014 '+(r[0].error||'invalid username or password.');
+      document.getElementById('fu').classList.add('bad');document.getElementById('fp2').classList.add('bad');
+      card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+    }
+  });
+}
+go.onclick=submit;
+[user,pass].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter')submit()});el.addEventListener('input',function(){el.parentNode.classList.remove('bad')})});
+</script>
+</body>
+</html>

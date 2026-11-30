@@ -1,0 +1,49 @@
+{% extends "base_app.html" %}{% block title %}FOREN-SCAN – Dashboard{% endblock %}
+{% block content %}
+<div class="hd hd-dash"><div class="ttl"><h1>Image OSINT Dashboard</h1><p>Moderation • AI Detection • People • Visual Search • OCR</p></div>
+ <div class="ecgw" aria-hidden="true"><span class="el l">SYS // SCAN ACTIVE</span><span class="el hatch"></span><span class="el r">SECURE LINK</span><span class="el dots"></span>
+  <svg viewBox="0 0 600 46" preserveAspectRatio="none"><path class="base" pathLength="600" d="M0 22H70L100 6H200L232 22H300H310L322 5L334 38L346 13L354 22H430H440L462 38H585"/><path class="flow" pathLength="600" d="M0 22H70L100 6H200L232 22H300H310L322 5L334 38L346 13L354 22H430H440L462 38H585"/><g class="nodes"><path d="M70 22h0"/><path d="M200 6h0"/><path d="M300 22h0"/><path class="hot" d="M440 22h0"/></g></svg><span class="el b">0xA8E4 C8CE EB12</span></div>
+ <div class="case">• CASE STATUS<br><b>• Image Workspace</b></div></div>
+
+{% if me %}
+<section class="stats">
+ {% for t, v, d, c in [('Images Scanned', s.n, 'Your scans so far', '--c2'), ('Flagged Images', s.flagged, 'Need your attention', '--ok'), ('AI-Generated', s.ai, 'Synthetic images found', '--c3'), ('Faces Detected', s.faces, 'People found in images', '--bl')] %}
+ <div class="box stat" style="--sc:var({{ c }})"><h4>{{ t }}</h4><b data-n="{{ v }}">0</b><small>{{ d }}</small></div>{% endfor %}
+</section>
+{% else %}
+<div class="rcard cta"><div><h2>👋 Welcome to FOREN-SCAN</h2><p>Scan any image for unsafe content, AI generation, faces and hidden metadata — and get a clear, plain-language report. <b>Login first to start scanning.</b></p></div><div class="ract" style="margin:0"><a class="rbtn" href="{{ url_for('auth.login') }}">Login</a><a class="rbtn pri" href="{{ url_for('auth.register') }}">Sign Up</a></div></div>
+{% endif %}
+
+<section class="hero">
+ <div class="box search"><h2>Choose a Service</h2><p style="color:var(--mute);font-size:13px">Click a service to open its scanner. Each one has its own image upload.</p>
+  <div class="svcgrid">{% for sv in services %}{% set c = s.by|selectattr('id','equalto',sv.ID)|first %}
+   <div class="card" tabindex="0" data-href="{{ url_for('main.service', sid=sv.ID) }}" style="--c:var({{ sv.COLOR }})"><div class="ic">{{ sv.ICON }}</div><h3>{{ sv.NAME }}</h3><p>{{ sv.FEATURES|length }} checks{% if me %} · {{ c.count }} of your scans{% endif %}</p><span class="tag">{{ 'Open service →' if me else 'Login to use →' }}</span></div>{% endfor %}</div></div>
+ <div class="box lm"><h3>Live Scan Monitor <span><i class="dot" style="display:inline-block;margin-right:6px"></i>Active</span></h3>
+  <div class="lmgrid"><div class="side"><div style="--tc:#ffb84d"><b>{{ s.today }}</b><span>Scans today</span></div><div style="--tc:#ff7a8a"><b>{{ s.today_flag }}</b><span>Flagged today</span></div><div style="--tc:#3dffa2"><b>{{ s.today - s.today_flag }}</b><span>Clear today</span></div></div>
+   <div class="rdw"><div class="rd"><span style="top:22%;left:60%"></span><span style="top:58%;left:25%;animation-delay:1s"></span><span style="top:70%;left:68%;animation-delay:2s"></span></div><small class="mono">engine ready…</small></div>
+   <div class="side r"><div style="--tc:#6bb8ff"><b>{{ s.last }}</b><span>Last scan</span></div><div style="--tc:#3dffa2"><b>Online</b><span>API status</span></div><div style="--tc:#c792ff"><b>{{ s.avg }}</b><span>Avg response</span></div></div></div>
+  <div class="feed mono">{% for f in s.feed %}<div><span>{{ f.hm }}</span> {{ f.filename }} · {{ f.sname }} <b class="{{ 'fflag' if f.flags }}">{{ 'FLAGGED' if f.flags else 'CLEAR' }}</b></div>{% else %}<div>{{ 'No scans yet — open a service and upload an image.' if me else 'Login to start scanning images.' }}</div>{% endfor %}</div></div>
+</section>
+
+{% if me %}
+<section class="g3">
+ <div class="box"><h3>Your Scans by Service <span>All time</span></h3><div class="dn"><div class="dw"><svg viewBox="0 0 160 160"><g transform="translate(80 80)">
+  {% if s.n %}{% for b in s.by if b.len %}<circle r="62" stroke="var({{ b.col }})" style="--l:{{ b.len }};--d:{{ loop.index0 * 0.15 }}s" stroke-dashoffset="-{{ b.off }}"/>{% endfor %}{% else %}<circle r="62" stroke="var(--line)" style="--l:389;--d:0s"/>{% endif %}</g></svg><div><b>{{ s.n }}</b>Your scans</div></div>
+  <div class="lgd">{% for b in s.by %}<div><span><i style="background:var({{ b.col }})"></i>{{ b.name }}</span><b>{{ b.count }}</b></div>{% endfor %}</div></div></div>
+ <div class="box"><h3>Findings <span>Your images</span></h3>
+  <div class="fr"><span class="bd" style="background:#dc2f4a">CRITICAL</span>Explicit or graphic content<em>{{ s.sev[0] }}</em></div>
+  <div class="fr"><span class="bd" style="background:#d99a0b">HIGH</span>Weapons, violence or drugs<em>{{ s.sev[1] }}</em></div>
+  <div class="fr"><span class="bd" style="background:#1d7fb8">MEDIUM</span>AI, hate, alcohol and others<em>{{ s.sev[2] }}</em></div>
+  <div class="fr"><span class="bd" style="background:transparent;color:var(--tx)">INFO</span>Clean images<em>{{ s.clean }}</em></div></div>
+ <div class="box"><h3>Top Detections <span>Your scans</span></h3>{% for name, c, w in s.top %}<div class="hb"><div><span>{{ name }}</span><b>{{ c }}</b></div><u><s style="--w:{{ w }}%"></s></u></div>{% else %}<p class="emp">Nothing detected yet.</p>{% endfor %}</div>
+</section>
+
+<section class="cols">
+ <div class="box"><b>Your activity (last 7 days)</b><div class="bars" style="margin-top:6px">{% for d, c, h in s.week %}<i style="--h:{{ h }}%" title="{{ c }} scans"></i>{% endfor %}</div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px">{% for d, c, h in s.week %}<span>{{ d }}</span>{% endfor %}</div></div>
+ <div class="box"><b>Recent scans</b>{% for r in s.recent %}<a class="row" style="color:inherit;text-decoration:none" href="{{ url_for('history.view', sid=r.id) }}"><span>{{ r.icon }} {{ r.filename }}</span><em>{{ (r.flags|length ~ ' flagged') if r.flags else 'Clear' }} · {{ r.ago }}</em></a>{% else %}<p class="emp">No scans yet.</p>{% endfor %}</div>
+</section>
+{% else %}
+<section class="why">{% for e, t, d in [('🧾','Plain-language reports','Every result explained in simple words, with a risk meter.'),('⚡','Real API results','Powered by Sightengine models — not guesses.'),('📂','Private history','Every scan is saved to your own account only.'),('📄','Export to PDF','Download any report as a clean PDF.')] %}<div class="rcard"><div style="font-size:26px">{{ e }}</div><b>{{ t }}</b><p style="color:var(--mute);font-size:13px;margin-top:4px">{{ d }}</p></div>{% endfor %}</section>
+{% endif %}
+{% endblock %}

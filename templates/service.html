@@ -1,0 +1,19 @@
+{% extends "base_app.html" %}{% block title %}{{ svc.NAME }} – FOREN-SCAN{% endblock %}
+{% block content %}
+<div class="hd"><div><h1>{{ svc.NAME }}</h1><p>{{ svc.DESC }}</p></div><a class="out" href="{{ url_for('main.dashboard') }}">← Services</a></div>
+{% if not api_ready %}<div class="ov err"><b>API keys missing</b>Add SIGHTENGINE_API_USER and SIGHTENGINE_API_SECRET to the .env file and restart the server.</div>{% endif %}
+<div id="scanner" data-api="{{ url_for('api.analyze', sid=svc.ID) }}" data-login="{{ url_for('auth.login') }}" data-history="{{ url_for('history.index') }}" data-exports="{{ url_for('exports.index') }}">
+ <div class="box" style="margin-bottom:18px"><div class="up2">
+  <div><h3>Upload Image <span>{{ svc.NAME }}</span></h3>
+   <div class="dzw"><label class="dz" tabindex="0"><input type="file" accept="image/*" hidden><div class="dzi"><b>⬆ Drop an image here</b><span>or click to browse · JPG, PNG, WEBP</span></div></label>
+    <div class="pv" hidden><img alt="Preview"><div class="sl"></div><button class="x" type="button" title="Remove image" aria-label="Remove image">✕</button></div>
+    <div class="meta"><span class="mt"></span><button class="rm" type="button" hidden>Remove image</button></div></div></div>
+  <div><h3>What to check <span><a class="all">All</a> · <a class="none">None</a></span></h3>
+   <div class="chs">{% for f in svc.FEATURES %}<button class="ch" type="button" data-key="{{ f.key }}" title="{{ f.desc }}">{{ f.label }}</button>{% endfor %}</div>
+   <p class="help">👆 Tap the checks you want. <b>Select nothing</b> and we run <b>all {{ svc.FEATURES|length }} checks</b>. Select some and only those are shown in the report.</p>
+   <button class="go an" type="button" disabled>Analyze Image</button><div class="prog"><b></b></div></div>
+ </div></div>
+ <div class="rs"><div class="box"><p class="empty">Upload an image, choose what to check and press <b>Analyze</b>.<br>You will get a clear report: a verdict, a risk meter for every check, and plain-language explanations.</p></div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>{% endblock %}

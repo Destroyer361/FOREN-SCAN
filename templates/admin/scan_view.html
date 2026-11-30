@@ -1,0 +1,5 @@
+{% extends "base_app.html" %}{% block title %}Admin · Report{% endblock %}
+{% block content %}{% include "admin/_head.html" %}
+<div class="box" style="margin-bottom:16px"><b>{{ r.filename }}</b> · scanned by <b style="color:var(--c1)">{{ r.username }}</b> · {{ r.created_at|dt }} ({{ when }}) <span style="float:right" class="noprint"><a class="rbtn" href="{{ url_for('admin.scans') }}">← All scans</a> <a class="rbtn" href="#" onclick="window.print();return false">🖨 Print</a> <a class="rbtn pri" href="{{ url_for('exports.new', sid=r.id) }}">⬇ Export PDF</a></span></div>
+{% if rep %}{% set thumb = r.thumb %}{% set show_raw = true %}{% include "partials/report.html" %}{% else %}<div class="box"><p class="emp">No saved details.</p></div>{% endif %}
+{% endblock %}

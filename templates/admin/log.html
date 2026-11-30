@@ -1,0 +1,4 @@
+{% extends "base_app.html" %}{% block title %}Admin · Activity log{% endblock %}
+{% block content %}{% include "admin/_head.html" %}
+<div class="box"><h3>Activity log <span>latest 300</span></h3><table class="ht"><tr><th>When</th><th>User</th><th>Action</th><th>Detail</th></tr>{% for l in rows %}<tr><td>{{ l.created_at|dt }} <span style="color:var(--mute)">({{ l.ago }})</span></td><td>{{ l.username or '—' }}</td><td>{{ l.action }}</td><td>{{ l.detail or '' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

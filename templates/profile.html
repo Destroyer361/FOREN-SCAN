@@ -1,0 +1,10 @@
+{% extends "base_app.html" %}{% block title %}Profile – FOREN-SCAN{% endblock %}
+{% block content %}
+<div class="hd"><div><h1>Profile</h1><p>Your account and your own usage</p></div></div>
+<div class="pr2"><div class="box" style="text-align:center"><div class="big">{{ me['username'][0]|upper }}</div><b style="font-size:18px">{{ me['username'] }}</b><p style="color:var(--mute);font-size:13px">{{ 'Administrator' if me['role']=='admin' else 'Investigator' }}</p><a class="out" href="{{ url_for('auth.logout') }}" style="display:inline-block;margin-top:12px">Logout</a></div>
+<div class="box"><h3>Account</h3>
+ <div class="kv"><span>Username</span><b>{{ me['username'] }}</b></div><div class="kv"><span>Email</span><b>{{ me['email'] or 'Not added yet' }}</b></div><div class="kv"><span>Member since</span><b>{{ me['created_at']|dt }}</b></div><div class="kv"><span>Last login</span><b>{{ me['last_login']|dt }}</b></div>
+ <div class="kv"><span>Total scans</span><b>{{ s.n }}</b></div><div class="kv"><span>Flagged images</span><b>{{ s.flagged }}</b></div><div class="kv"><span>Clean images</span><b>{{ s.clean }}</b></div>
+ <h3 style="margin-top:20px">Email address</h3><div class="pf"><form method="post" style="display:flex;gap:10px;flex-wrap:wrap"><input type="hidden" name="action" value="email"><input type="email" name="email" value="{{ me['email'] or '' }}" placeholder="you@example.com" style="flex:1;min-width:200px;margin:0"><button class="go" style="padding:12px 22px;display:inline-grid">Save email</button></form></div>
+ <h3 style="margin-top:20px">Change password</h3><div class="pf"><form method="post"><input type="hidden" name="action" value="password"><input type="password" name="current" placeholder="Current password" required><input type="password" name="new" placeholder="New password (min 8 characters)" required><input type="password" name="confirm" placeholder="Repeat new password" required><button class="go" style="padding:12px 22px;display:inline-grid">Save password</button></form></div></div></div>
+{% endblock %}

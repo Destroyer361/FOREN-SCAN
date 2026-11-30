@@ -1,0 +1,9 @@
+{% extends "auth_base.html" %}{% block title %}Choose a new password – FOREN-SCAN{% endblock %}
+{% block body %}
+{% if bad %}<h2 class="ah">Link expired</h2><div class="ov err"><b>This reset link is not valid</b>It may have expired or already been used. Please request a new one.</div><a class="rbtn pri" href="{{ url_for('auth.forgot') }}">Request a new link</a>
+{% elif done %}<h2 class="ah">Password updated ✅</h2><p class="asub">You can now sign in with your new password.</p><a class="rbtn pri" href="{{ url_for('auth.login') }}">Go to login</a>
+{% else %}<h2 class="ah">Choose a new password</h2><p class="asub">Account: <b>{{ username }}</b></p>
+{% if err %}<div class="ov err"><b>Not saved</b>{{ err }}</div>{% endif %}
+<form method="post" class="aform" id="rf"><label class="pwl">New password<input id="pw" name="password" type="password" required autocomplete="new-password"></label><label>Repeat password<input name="confirm" type="password" required autocomplete="new-password"></label><button class="go an" style="margin-top:6px">Save password</button></form>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/pwpolicy.js') }}"></script><script>var pw=document.getElementById('pw');if(pw){pwAttach(pw,function(){return {{ (username or '')|tojson }}});document.getElementById('rf').onsubmit=function(e){if(pwProblems(pw.value,{{ (username or '')|tojson }}).length){e.preventDefault();pw.focus()}}}</script>{% endblock %}

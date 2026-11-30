@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}FOREN-SCAN{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"><style>[hidden]{display:none!important}</style></head>
+<body><canvas id="bg" aria-hidden="true"></canvas>
+<div class="acw"><div class="rcard ac">
+ <div class="brand" style="margin-bottom:18px"><svg viewBox="0 0 40 40" fill="none" stroke="#27e6d0" stroke-width="2"><path d="M20 3 6 8v10c0 10 6 16 14 19 8-3 14-9 14-19V8z"/><circle cx="20" cy="19" r="6"/><path d="M20 13v12M14 19h12"/></svg><div><b>FOREN <span>SCAN</span></b><small>Image Intelligence Platform</small></div></div>
+ {% block body %}{% endblock %}
+ <p class="aback"><a href="{{ url_for('auth.login') }}">← Back to login</a> · <a href="{{ url_for('main.dashboard') }}">Dashboard</a></p>
+</div></div>
+<script src="{{ url_for('static', filename='js/bg.js') }}"></script>{% block scripts %}{% endblock %}</body></html>

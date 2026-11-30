@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}FOREN-SCAN{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<style>[hidden]{display:none!important}</style></head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="app">
+<aside>
+ <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#27e6d0" stroke-width="2"><path d="M20 3 6 8v10c0 10 6 16 14 19 8-3 14-9 14-19V8z"/><circle cx="20" cy="19" r="6"/><path d="M20 13v12M14 19h12"/></svg><div><b>FOREN <span>SCAN</span></b><small>Image Intelligence Platform</small></div></div>
+ <nav id="nav">
+  <div class="sep">WORKSPACE</div>
+  <a class="nl {{ 'on' if page=='services' }}" href="{{ url_for('main.dashboard') }}">▦ &nbsp;Services</a>
+  {% if me %}<a class="nl {{ 'on' if page=='history' }}" href="{{ url_for('history.index') }}">🕘 &nbsp;History</a>
+  <a class="nl {{ 'on' if page=='exports' }}" href="{{ url_for('exports.index') }}">📄 &nbsp;Export PDF</a>
+  <div class="sep">ACCOUNT</div>
+  <a class="nl {{ 'on' if page=='profile' }}" href="{{ url_for('profile.index') }}">👤 &nbsp;Profile</a>
+  {% if me['role']=='admin' %}<div class="sep">ADMIN</div><a class="nl {{ 'on' if page=='admin' }}" href="{{ url_for('admin.overview') }}">🛠 &nbsp;Admin Panel</a>{% endif %}
+  {% else %}<div class="sep">ACCOUNT</div><a class="nl" href="{{ url_for('auth.login') }}">🔑 &nbsp;Login</a><a class="nl" href="{{ url_for('auth.register') }}">✨ &nbsp;Create account</a>{% endif %}
+ </nav>
+ <div class="online"><b><i class="dot"></i>System Online</b>FOREN-SCAN v1.0.0</div>
+</aside>
+<main>
+ <div class="tb">
+  {% if me %}<form class="sr" action="{{ url_for('history.index') }}"><input name="q" aria-label="Search" placeholder="Search your scans by file name..."></form>
+  <span class="bell">🔔</span>
+  <div class="adm"><div class="av">{{ me['username'][0]|upper }}</div><div><b>{{ me['username'] }}</b><span>{{ 'Administrator' if me['role']=='admin' else 'Investigator' }}</span></div></div>
+  <a class="out" href="{{ url_for('auth.logout') }}">Logout</a>
+  {% else %}<div style="flex:1"></div><a class="out" href="{{ url_for('auth.login') }}">Login</a><a class="rbtn pri" href="{{ url_for('auth.register') }}" style="padding:8px 18px">Sign Up</a>{% endif %}
+ </div>
+ {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+ {% block content %}{% endblock %}
+</main></div>
+<div class="ovl" id="ovl"><div class="drw" id="drw"></div></div>
+<script src="{{ url_for('static', filename='js/bg.js') }}"></script>
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

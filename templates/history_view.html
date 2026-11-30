@@ -1,0 +1,6 @@
+{% extends "base_app.html" %}{% block title %}Report – FOREN-SCAN{% endblock %}
+{% block content %}
+<div class="hd"><div><h1>Saved Report</h1><p>{{ r.filename }} · {{ svc.NAME if svc else r.service }} · {{ r.created_at|dt }} ({{ when }})</p></div>
+ <div class="noprint ract"><a class="rbtn" href="{{ url_for('history.index') }}">← History</a><a class="rbtn" href="#" onclick="window.print();return false">🖨 Print</a><a class="rbtn pri" href="{{ url_for('exports.new', sid=r.id) }}">⬇ Export PDF</a></div></div>
+{% if rep %}{% set thumb = r.thumb %}{% include "partials/report.html" %}{% else %}<div class="box"><p class="emp">This report has no saved details.</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base_app.html" %}{% block title %}Export PDF – FOREN-SCAN{% endblock %}
+{% block content %}
+<div class="hd"><div><h1>Export PDF</h1><p>Every report you exported as a PDF. Open any report and press <b>Export PDF</b> to add it here.</p></div></div>
+<div class="box">{% if rows %}<table class="ht"><tr><th>📄 File</th><th class="hm">Service</th><th class="hm">Exported</th><th class="hm">Size</th><th></th></tr>
+{% for r in rows %}<tr><td><b>{{ r.name }}</b></td><td class="hm">{{ r.svc.NAME if r.svc else r.service }}</td><td class="hm">{{ r.ago }}</td><td class="hm">{{ (r.size / 1024)|round|int }} KB</td>
+<td style="white-space:nowrap"><a class="rbtn pri" style="padding:6px 14px;font-size:12.5px" href="{{ url_for('exports.download', eid=r.id) }}">⬇ Download</a> {% if r.scan_id %}<a class="btn2" href="{{ url_for('history.view', sid=r.scan_id) }}">View report</a>{% endif %}
+<form method="post" action="{{ url_for('exports.delete', eid=r.id) }}" onsubmit="return confirm('Delete this export?')" style="display:inline"><button class="btn2 red">Delete</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="emp">Nothing exported yet. Scan an image, then press <b>Export PDF</b> on its report — it will appear here.</p>{% endif %}</div>
+{% endblock %}

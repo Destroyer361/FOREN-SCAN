@@ -1,0 +1,14 @@
+{% extends "base_app.html" %}{% block title %}History – FOREN-SCAN{% endblock %}
+{% block content %}
+<div class="hd"><div><h1>History</h1><p>Every image you have scanned, newest first. Open any saved report.</p></div></div>
+<div class="box"><form class="sbar" method="get">
+ <input name="q" value="{{ q }}" placeholder="Search file name…">
+ <select name="svc"><option value="">All services</option>{% for s in services %}<option value="{{ s.ID }}" {{ 'selected' if s.ID==sv }}>{{ s.NAME }}</option>{% endfor %}</select>
+ <select name="res"><option value="">All results</option><option value="flagged" {{ 'selected' if res=='flagged' }}>Flagged</option><option value="clear" {{ 'selected' if res=='clear' }}>Clear</option></select>
+ <button class="go" style="padding:9px 20px;display:inline-grid">Filter</button></form>
+{% if rows %}<table class="ht"><tr><th></th><th>Image</th><th class="hm">Service</th><th>Result</th><th class="hm">When</th><th></th></tr>
+{% for r in rows %}<tr><td>{% if r.thumb %}<img class="th2" src="{{ r.thumb }}" alt="">{% else %}<div class="th2">🖼️</div>{% endif %}</td><td>{{ r.filename }}</td><td class="hm">{{ r.svc.NAME if r.svc else r.service }}</td>
+<td><span class="bg1 {{ 'fg' if r.flags else 'cg' }}">{{ (r.flags|length ~ ' FLAGGED') if r.flags else 'CLEAR' }}</span></td><td class="hm">{{ r.ago }}</td>
+<td style="white-space:nowrap"><a class="btn2" href="{{ url_for('history.view', sid=r.id) }}">View report</a> <form method="post" action="{{ url_for('history.delete', sid=r.id) }}" onsubmit="return confirm('Delete this report?')"><button class="btn2 red">Delete</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="emp">No scans found. Open a service and scan an image — it will appear here.</p>{% endif %}</div>
+{% endblock %}

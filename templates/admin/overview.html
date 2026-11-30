@@ -1,0 +1,10 @@
+{% extends "base_app.html" %}{% block title %}Admin – FOREN-SCAN{% endblock %}
+{% block content %}{% include "admin/_head.html" %}
+<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+ {% for t, v, c in [('Users', users.c, '--c1'), ('Active users', users.a or 0, '--ok'), ('Total scans', s.n, '--c2'), ('Flagged scans', s.flagged, '--rd'), ('Scans today', s.today, '--bl'), ('AI-generated', s.ai, '--c3')] %}
+ <div class="box stat" style="--sc:var({{ c }},#ef4444)"><h4>{{ t }}</h4><b data-n="{{ v }}">0</b><small>All users</small></div>{% endfor %}</div>
+<div class="g3" style="grid-template-columns:1fr 1fr">
+ <div class="box"><h3>Scans by service <span>Everyone</span></h3>{% for b in s.by %}<div class="hb"><div><span>{{ b.icon }} {{ b.name }}</span><b>{{ b.count }}</b></div><u><s style="--w:{{ (b.count / s.n * 100)|round if s.n else 0 }}%"></s></u></div>{% endfor %}</div>
+ <div class="box"><h3>Most active users</h3>{% for u in top %}<div class="row"><span>👤 {{ u.username }}</span><em>{{ u.n }} scans</em></div>{% endfor %}</div></div>
+<div class="box"><h3>Recent activity <span><a href="{{ url_for('admin.log') }}" style="color:var(--c1)">View all</a></span></h3>{% for l in log %}<div class="row"><span><b>{{ l.username or '—' }}</b> · {{ l.action }} {{ l.detail or '' }}</span><em>{{ l.ago }}</em></div>{% else %}<p class="emp">No activity yet.</p>{% endfor %}</div>
+{% endblock %}

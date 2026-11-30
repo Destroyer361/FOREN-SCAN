@@ -1,0 +1,39 @@
+{# Report design B – used by the scanner, History and Admin. Edit here and every report changes. #}
+{% set o = rep.overall %}
+{% set ring = rep.ring or {'mode':'count','v':rep.results|length,'label':'findings','tone':'info','verdict':'Report ready'} %}
+{% set nbad = rep.flagged|length %}
+{% set nok = rep.results|selectattr('kind','equalto','ok')|list|length %}
+{% set L = {'ok':'CLEAR','bad':'FLAGGED','info':'INFO','na':'LOCKED','err':'ERROR'} %}
+<div class="rep">
+ <div class="rcard hero2">
+  <div class="himg"><div class="rimg" {% if thumb %}style="background-image:url('{{ thumb }}')"{% endif %}><i></i><i></i><i></i><i></i>{% if not thumb %}<span>🖼️</span>{% endif %}<b>Scan complete ✓</b></div><small>{{ rep.filename }}</small></div>
+  <div class="rg tone-{{ ring.tone }}"><div class="rgc"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="84"/><circle class="fg" cx="100" cy="100" r="84" style="stroke:var(--tn);--l:{{ (ring.v / 100 * 528)|round|int if ring.mode == 'risk' else 528 }}"/></svg><div><b>{{ ring.v }}{{ '%' if ring.mode == 'risk' }}</b><span>{{ ring.label }}</span></div></div><div class="verd" style="color:var(--tn)">{{ ring.verdict }}</div></div>
+  <div class="say2"><h2>{{ {'ok':'✅','warn':'⚠','info':'ℹ','err':'✖'}[o.kind] }} {{ o.title }}</h2><p>{{ o.text }}</p>
+   <div class="tiles4"><div><b>{{ rep.results|length }}</b><span>Checks run</span></div><div><b>{{ nbad }}</b><span>Flagged</span></div><div><b>{{ nok }}</b><span>Clear</span></div><div><b>{{ '%.1f'|format(rep.ms/1000) }}s</b><span>Scan time</span></div></div></div>
+ </div>
+ {% if rep.todo %}<div class="rcard next2"><h3>What should I do now?</h3><ul>{% for t in rep.todo %}<li>{{ t }}</li>{% endfor %}</ul></div>{% endif %}
+ <div class="rtabs"><button class="on" data-k="all">All checks ({{ rep.results|length }})</button><button data-k="bad">Needs attention ({{ nbad }})</button><button data-k="ok">Clear ({{ nok }})</button><button data-k="info">Information ({{ rep.results|length - nbad - nok }})</button></div>
+ <div class="rgrid">
+ {% for it in rep.results %}
+  {% set sc = it.get('score') %}{% set g = it.kind if it.kind in ('bad','ok') else 'info' %}
+  <div class="tile {{ it.kind }}" data-g="{{ g }}" tabindex="0" role="button" style="animation-delay:{{ loop.index0 * 40 }}ms">
+   <div class="th"><span class="te">{{ it.icon or '•' }}</span><b>{{ it.name }}</b><span class="pill2 {{ it.kind }}">{{ L[it.kind] }}</span></div>
+   <b>{{ it.title }}</b><p>{{ (it.text or it.desc)|truncate(105) }}</p>
+   {% if sc is not none and it.kind in ('ok','bad') %}<div class="mtr"><s style="--x:calc({{ sc|pct }}% - 2px)"></s></div><div class="mtl"><span>Safe</span><span>{{ sc|pct }}% · {{ sc|level }}</span><span>Risky</span></div>
+   {% elif it.facts %}<div class="chp">{% for k, v in it.facts[:3] %}<span>{{ k }}: {{ v }}</span>{% endfor %}</div>{% endif %}
+   <div class="dtl" hidden>
+    <div style="font-size:36px">{{ it.icon or '•' }}</div><h3>{{ it.name }}</h3><div class="sub">{{ it.desc }}</div>
+    <span class="pill2 {{ it.kind }}">{{ it.title }}</span>
+    <h4>In plain words</h4><p style="font-size:14px">{{ it.text }}{% if sc is not none and it.kind in ('ok','bad') %} Confidence: <b>{{ sc|level }}</b>. A check is flagged only at 50% or more.{% endif %}</p>
+    {% if it.classes %}<h4>How sure is the model?</h4>{% for n, p in it.classes %}<div class="cl2"><span>{{ n }}</span><u><s style="width:{{ p|pct }}%"></s></u><em>{{ p|pct }}%</em></div>{% endfor %}{% endif %}
+    {% if it.facts %}<h4>What we found</h4>{% for k, v in it.facts %}<div class="fr2"><span>{{ k }}</span><b>{{ v }}</b></div>{% endfor %}{% endif %}
+    {% if it.swatches %}<h4>Colors</h4><p>{% for h, nm in it.swatches %}<span class="sw" style="background:{{ h }}"></span>{{ nm }}&nbsp;&nbsp;{% endfor %}</p>{% endif %}
+    {% if it.map %}<h4>Location on map</h4><div class="mp"><iframe loading="lazy" src="{{ it.map.embed }}" title="Map"></iframe></div><p style="margin-top:6px"><a href="{{ it.map.link }}" target="_blank" rel="noopener" style="color:var(--c1)">Open in Google Maps ↗</a></p>{% endif %}
+    {% if it.todo %}<h4>What you can do</h4>{% for t in it.todo %}<p style="font-size:13.5px;margin:4px 0">• {{ t }}</p>{% endfor %}{% endif %}
+   </div>
+  </div>
+ {% endfor %}
+ </div>
+ <p class="rfoot">How to read this: each card is one check. The <b>meter</b> shows how sure the model is — left is safe, right is risky. A check is flagged only at 50% or more. Click any card for a full explanation.</p>
+ {% if rep.raw and show_raw %}<details class="raw"><summary>Raw API response</summary><pre>{{ rep.raw|tojson(indent=1) }}</pre></details>{% endif %}
+</div>

@@ -1,0 +1,16 @@
+/* Strong-password popup. Same rules as backend/passwords.py */
+(function(){
+ var COMMON=['password','password1','password123','passw0rd','p@ssw0rd','12345678','123456789','1234567890','qwerty123','qwertyuiop','iloveyou','admin123','welcome1','welcome123','letmein123','abc12345','11111111','changeme','test1234','india123','football1'];
+ var RULES=[['At least 8 characters',function(p){return p.length>=8}],['An uppercase letter (A-Z)',function(p){return /[A-Z]/.test(p)}],['A lowercase letter (a-z)',function(p){return /[a-z]/.test(p)}],['A number (0-9)',function(p){return /\d/.test(p)}],['A special character (! @ # $ % ...)',function(p){return /[^A-Za-z0-9]/.test(p)}],['Not a common password and not your username',function(p,u){return COMMON.indexOf(p.toLowerCase())<0&&!(u&&u.length>=3&&p.toLowerCase().indexOf(u.toLowerCase())>-1)}]];
+ window.pwProblems=function(p,u){return RULES.filter(function(r){return !r[1](p||'',u||'')}).map(function(r){return r[0]})};
+ var st=document.createElement('style');st.textContent='.pwpop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:80;background:#071a1b;border:1px solid #1fd6c4;border-radius:12px;padding:14px 16px;box-shadow:0 10px 36px rgba(0,0,0,.6);font:13px/1.5 "Segoe UI",system-ui,sans-serif;color:#e6fbf8;text-align:left}.pwpop b.t{display:block;font-size:13.5px;margin-bottom:8px}.pwpop ul{list-style:none;margin:0 0 10px;padding:0}.pwpop li{padding:2px 0;color:#8fb5b0}.pwpop li.ok{color:#3dffa2}.pwpop li:before{content:"○ ";}.pwpop li.ok:before{content:"✓ ";font-weight:700}.pwpop .bar{height:7px;border-radius:5px;background:#12363a;overflow:hidden}.pwpop .bar i{display:block;height:100%;width:0;transition:.25s}.pwpop .lv{display:flex;justify-content:space-between;font-size:12px;margin-top:6px;color:#8fb5b0}.pwpop .lv b{font-weight:700}.pwpop .nw{margin-top:8px;font-size:12px;color:#ff8a98}';document.head.appendChild(st);
+ window.pwAttach=function(input,getUser){
+  var pop=document.createElement('div');pop.className='pwpop';pop.hidden=true;
+  pop.innerHTML='<b class="t">🔒 Choose a strong password</b><ul>'+RULES.map(function(r){return'<li>'+r[0]+'</li>'}).join('')+'</ul><div class="bar"><i></i></div><div class="lv"><span>Strength</span><b></b></div><div class="nw">Weak passwords are not allowed.</div>';
+  (input.parentNode.style.position?input.parentNode:(input.parentNode.style.position='relative',input.parentNode)).appendChild(pop);
+  function upd(){var p=input.value,u=getUser?getUser():'',n=0,li=pop.querySelectorAll('li');RULES.forEach(function(r,i){var ok=r[1](p,u);if(ok)n++;li[i].className=ok?'ok':''});
+   var cols=['#ef4444','#ef4444','#f97316','#f59e0b','#a3e635','#22c55e'],names=['Too weak','Weak','Weak','Fair','Good','Strong'],lv=p?names[Math.min(n,6)==6?5:n]:'—',bar=pop.querySelector('.bar i');
+   bar.style.width=(n/6*100)+'%';bar.style.background=cols[Math.min(n,5)];pop.querySelector('.lv b').textContent=n===6?'Strong ✓':lv;pop.querySelector('.lv b').style.color=cols[Math.min(n,5)];pop.querySelector('.nw').hidden=n===6}
+  input.addEventListener('focus',function(){upd();pop.hidden=false});input.addEventListener('input',function(){upd();pop.hidden=false});input.addEventListener('blur',function(){setTimeout(function(){pop.hidden=true},180)});
+ };
+})();

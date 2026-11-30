@@ -1,0 +1,8 @@
+{% extends "base_app.html" %}{% block title %}Admin · System{% endblock %}
+{% block content %}{% include "admin/_head.html" %}
+<div class="box" style="max-width:720px"><h3>Sightengine API</h3>
+ <div class="kv"><span>Keys in .env</span><b>{{ '✅ found' if ready else '❌ missing' }}</b></div><div class="kv"><span>API user</span><b>{{ masked }}</b></div><div class="kv"><span>Database file</span><b style="word-break:break-all;max-width:60%;text-align:right">{{ db }}</b></div>
+ <form method="post" style="margin-top:16px"><button class="go" style="padding:11px 22px;display:inline-grid">Test API connection</button></form>
+ {% if test %}<div class="ov {{ 'ok' if test[0]=='ok' else 'err' }}" style="margin-top:14px">{{ test[1] }}</div>{% endif %}
+ <p class="lg2">The test sends a 1-pixel image to the free “type” model (uses one operation). Edit keys in the <b>.env</b> file, then restart the server.</p></div>
+{% endblock %}

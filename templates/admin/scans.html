@@ -1,0 +1,6 @@
+{% extends "base_app.html" %}{% block title %}Admin · Scans{% endblock %}
+{% block content %}{% include "admin/_head.html" %}
+<div class="box"><form class="sbar" method="get"><input name="q" value="{{ q }}" placeholder="Search file or username…"><select name="svc"><option value="">All services</option>{% for s in services %}<option value="{{ s.ID }}" {{ 'selected' if s.ID==sv }}>{{ s.NAME }}</option>{% endfor %}</select><button class="go" style="padding:9px 20px;display:inline-grid">Filter</button></form>
+{% if rows %}<table class="ht"><tr><th></th><th>Image</th><th>User</th><th class="hm">Service</th><th>Result</th><th class="hm">When</th><th></th></tr>
+{% for r in rows %}<tr><td>{% if r.thumb %}<img class="th2" src="{{ r.thumb }}" alt="">{% else %}<div class="th2">🖼️</div>{% endif %}</td><td>{{ r.filename }}</td><td>{{ r.username }}</td><td class="hm">{{ r.svc.NAME if r.svc else r.service }}</td><td><span class="bg1 {{ 'fg' if r.flags else 'cg' }}">{{ (r.flags|length ~ ' FLAGGED') if r.flags else 'CLEAR' }}</span></td><td class="hm">{{ r.ago }}</td><td><a class="btn2" href="{{ url_for('admin.scan_view', sid=r.id) }}">View report</a></td></tr>{% endfor %}</table>{% else %}<p class="emp">No scans found.</p>{% endif %}</div>
+{% endblock %}

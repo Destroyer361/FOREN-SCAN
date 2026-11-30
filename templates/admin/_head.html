@@ -1,0 +1,2 @@
+<div class="hd"><div><h1>Admin Panel</h1><p>Manage users, see every scan and check system health</p></div></div>
+<div class="tabs2">{% for k, label, ep in [('overview','Overview','admin.overview'),('users','Users','admin.users'),('scans','All scans','admin.scans'),('log','Activity log','admin.log'),('system','System & API','admin.system')] %}<a class="{{ 'on' if tab==k }}" href="{{ url_for(ep) }}">{{ label }}</a>{% endfor %}</div>
